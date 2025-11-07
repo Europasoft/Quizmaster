@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Quiz Matching Game</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<div class="container">
+		<header>
+			<h1>Match questions with answers</h1>
+			<p>Click a question, then click its matching answer</p>
+		</header>
+		
+		<div class="quiz-container">
+			<div class="column questions-column">
+				<h2>Questions</h2>
+				<div id="questions" class="items-container"></div>
+			</div>
+			
+			<div class="column answers-column">
+				<h2>Answers</h2>
+				<div id="answers" class="items-container"></div>
+			</div>
+		</div>
+		
+		<div class="controls">
+			<button id="submit-btn" class="btn-submit">Submit Answers</button>
+			<button id="reset-btn" class="btn-reset" style="display: none;">Try Again</button>
+		</div>
+		
+		<div id="result-message" class="result-message"></div>
+	</div>
+	
+	<svg id="connections-svg" class="connections-svg"></svg>
+	
+	<script src="script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,279 @@
+* 
+{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body 
+{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container 
+{
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+}
+
+header 
+{
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+}
+
+header h1 
+{
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+header p 
+{
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.quiz-container 
+{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.column 
+{
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.column h2 
+{
+    color: white;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.items-container 
+{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.item 
+{
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border: 3px solid transparent;
+    position: relative;
+}
+
+.item:hover 
+{
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* selected state - when user clicks an item */
+.item.selected 
+{
+    border-color: #667eea;
+    background: #f0f4ff;
+    transform: scale(1.02);
+}
+
+/* connected state - when a pair is made */
+.item.connected 
+{
+    border-color: #48bb78;
+    background: #f0fff4;
+}
+
+/* correct match after submit */
+.item.correct 
+{
+    border-color: #48bb78;
+    background: #c6f6d5;
+    animation: pulse-correct 0.5s ease;
+}
+
+/* incorrect match after submit */
+.item.incorrect 
+{
+    border-color: #f56565;
+    background: #fff5f5;
+    animation: shake 0.5s ease;
+}
+
+/* aligned state - after submit, items move to align */
+.item.aligned 
+{
+    transition: all 0.6s ease;
+}
+
+.item-number 
+{
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    background: #667eea;
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 30px;
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+.item.connected .item-number 
+{
+    background: #48bb78;
+}
+
+.controls 
+{
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.btn-submit,
+.btn-reset 
+{
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    margin: 0 10px;
+}
+
+.btn-submit 
+{
+    background: #48bb78;
+    color: white;
+}
+
+.btn-submit:hover:not(:disabled) 
+{
+    background: #38a169;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(72, 187, 120, 0.4);
+}
+
+.btn-submit:disabled 
+{
+    background: #cbd5e0;
+    cursor: not-allowed;
+}
+
+.btn-reset 
+{
+    background: #667eea;
+    color: white;
+}
+
+.btn-reset:hover 
+{
+    background: #5568d3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.result-message 
+{
+    text-align: center;
+    font-size: 1.3rem;
+    color: white;
+    font-weight: bold;
+    min-height: 30px;
+    padding: 15px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* SVG for connection lines */
+.connections-svg 
+{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.connection-line 
+{
+    stroke: #48bb78;
+    stroke-width: 3;
+    fill: none;
+    opacity: 0.7;
+}
+
+/* animations */
+@keyframes pulse-correct 
+{
+    0%, 100% 
+    {
+        transform: scale(1);
+    }
+    50% 
+    {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes shake 
+{
+    0%, 100% 
+    {
+        transform: translateX(0);
+    }
+    25% 
+    {
+        transform: translateX(-10px);
+    }
+    75% 
+    {
+        transform: translateX(10px);
+    }
+}
+
+/* responsive design */
+@media (max-width: 768px) 
+{
+    .quiz-container 
+    {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    header h1 
+    {
+        font-size: 1.8rem;
+    }
+    
+    header p 
+    {
+        font-size: 1rem;
+    }
+}
+
