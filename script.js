@@ -20,7 +20,17 @@ EMBEDDED_QUESTIONS = [
 	}
 ];
 
+// key for storing custom questions in sessionStorage
+const STORAGE_KEY = 'customQuestions';
+
 let questionsData = [];
+
+// load custom questions from sessionStorage
+function loadCustomQuestions() 
+{
+	const stored = sessionStorage.getItem(STORAGE_KEY);
+	return stored ? JSON.parse(stored) : [];
+}
 let userMatches = {}; // user's matches: { questionId: answerId }
 let selectedQuestion = null;
 let selectedAnswer = null;
@@ -41,15 +51,19 @@ async function init()
 		{
 			// use embedded questions data for local testing
 			questionsData = EMBEDDED_QUESTIONS;
-			setupQuiz();
 		} 
 		else 
 		{
 			// fetch questions from JSON file (requires web server)
 			const response = await fetch('questions.json');
 			questionsData = await response.json();
-			setupQuiz();
 		}
+		
+		// merge custom questions from sessionStorage
+		const customQuestions = loadCustomQuestions();
+		questionsData = [...questionsData, ...customQuestions];
+		
+		setupQuiz();
 	} 
 	catch (error) 
 	{

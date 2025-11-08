@@ -40,6 +40,27 @@ header p
     opacity: 0.9;
 }
 
+.btn-add-custom 
+{
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 30px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-add-custom:hover 
+{
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+}
+
 .quiz-container 
 {
     display: grid;

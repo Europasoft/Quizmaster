@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Add Question</title>
+	<link rel="stylesheet" href="style.css">
+	<style>
+		.add-question-container 
+		{
+			max-width: 600px;
+			margin: 50px auto;
+			background: rgba(255, 255, 255, 0.1);
+			padding: 30px;
+			border-radius: 15px;
+			backdrop-filter: blur(10px);
+		}
+		
+		.add-question-container h1 
+		{
+			color: white;
+			text-align: center;
+			margin-bottom: 30px;
+		}
+		
+		.form-group 
+		{
+			margin-bottom: 20px;
+		}
+		
+		.form-group label 
+		{
+			display: block;
+			color: white;
+			font-size: 1.1rem;
+			margin-bottom: 8px;
+			font-weight: 500;
+		}
+		
+		.form-group input,
+		.form-group textarea 
+		{
+			width: 100%;
+			padding: 12px;
+			border-radius: 8px;
+			border: 2px solid transparent;
+			font-size: 1rem;
+			font-family: inherit;
+			transition: all 0.3s ease;
+		}
+		
+		.form-group input:focus,
+		.form-group textarea:focus 
+		{
+			outline: none;
+			border-color: #667eea;
+			box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+		}
+		
+		.form-group textarea 
+		{
+			resize: vertical;
+			min-height: 60px;
+		}
+		
+		.button-group 
+		{
+			display: flex;
+			gap: 15px;
+			margin-top: 30px;
+		}
+		
+		.btn 
+		{
+			flex: 1;
+			padding: 15px;
+			font-size: 1.1rem;
+			border: none;
+			border-radius: 25px;
+			cursor: pointer;
+			transition: all 0.3s ease;
+			font-weight: bold;
+		}
+		
+		.btn-add 
+		{
+			background: #48bb78;
+			color: white;
+		}
+		
+		.btn-add:hover 
+		{
+			background: #38a169;
+			transform: translateY(-2px);
+			box-shadow: 0 4px 15px rgba(72, 187, 120, 0.4);
+		}
+		
+		.btn-back 
+		{
+			background: #667eea;
+			color: white;
+		}
+		
+		.btn-back:hover 
+		{
+			background: #5568d3;
+			transform: translateY(-2px);
+			box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+		}
+		
+		.success-message 
+		{
+			background: rgba(72, 187, 120, 0.3);
+			color: white;
+			padding: 12px;
+			border-radius: 8px;
+			text-align: center;
+			margin-bottom: 20px;
+			display: none;
+		}
+		
+		.success-message.show 
+		{
+			display: block;
+			animation: slideIn 0.3s ease;
+		}
+		
+		.questions-list 
+		{
+			margin-top: 40px;
+			padding-top: 30px;
+			border-top: 2px solid rgba(255, 255, 255, 0.2);
+		}
+		
+		.questions-list h2 
+		{
+			color: white;
+			text-align: center;
+			margin-bottom: 20px;
+		}
+		
+		.question-item 
+		{
+			background: white;
+			padding: 15px;
+			border-radius: 8px;
+			margin-bottom: 10px;
+			display: flex;
+			justify-content: space-between;
+			align-items: start;
+			gap: 15px;
+		}
+		
+		.question-content 
+		{
+			flex: 1;
+		}
+		
+		.question-content strong 
+		{
+			display: block;
+			margin-bottom: 5px;
+			color: #667eea;
+		}
+		
+		.btn-delete 
+		{
+			background: #f56565;
+			color: white;
+			border: none;
+			padding: 8px 15px;
+			border-radius: 5px;
+			cursor: pointer;
+			font-size: 0.9rem;
+			transition: all 0.3s ease;
+		}
+		
+		.btn-delete:hover 
+		{
+			background: #e53e3e;
+		}
+		
+		@keyframes slideIn 
+		{
+			from 
+			{
+				opacity: 0;
+				transform: translateY(-10px);
+			}
+			to 
+			{
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<div class="add-question-container">
+			<h1>Add Custom Question</h1>
+			
+			<div id="success-message" class="success-message"></div>
+			
+			<form id="add-question-form">
+				<div class="form-group">
+					<label for="question">Question:</label>
+					<textarea id="question" name="question" required placeholder="Enter your question..."></textarea>
+				</div>
+				
+				<div class="form-group">
+					<label for="answer">Answer:</label>
+					<input type="text" id="answer" name="answer" required placeholder="Enter the answer...">
+				</div>
+				
+				<div class="button-group">
+					<button type="submit" class="btn btn-add">Add Question</button>
+					<button type="button" class="btn btn-back" onclick="window.location.href='index.html'">Back to Quiz</button>
+				</div>
+			</form>
+			
+			<div class="questions-list">
+				<h2>Custom Questions</h2>
+				<div id="custom-questions-list"></div>
+			</div>
+		</div>
+	</div>
+	
+	<script src="add-question.js"></script>
+</body>
+</html>
+
